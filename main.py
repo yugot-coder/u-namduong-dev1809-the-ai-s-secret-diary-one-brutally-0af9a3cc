@@ -12,6 +12,8 @@ LINE = "He has asked me to draft his resignation letter three times and his apol
 
 
 def main() -> None:
+    # Gate: exactly one line, 1-280 UTF-8 characters.
+    assert 1 <= len(LINE) <= 280 and "\n" not in LINE
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
